@@ -1,0 +1,56 @@
+#include <DHT.h>
+
+// Pinlar
+#define DHTPIN 4
+#define DHTTYPE DHT11
+#define SOIL_PIN 34
+#define PUMP_PIN 26
+
+DHT dht(DHTPIN, DHTTYPE);
+
+void setup() {
+  Serial.begin(115200);
+
+  dht.begin();
+
+  pinMode(PUMP_PIN, OUTPUT);
+
+  Serial.println("Smart Greenhouse Started");
+}
+
+void loop() {
+
+  // Tuproq namligi
+  int soilValue = analogRead(SOIL_PIN);
+
+  // DHT11 o'qish
+  float temperature = dht.readTemperature();
+  float humidity = dht.readHumidity();
+
+  Serial.println("------ SENSOR DATA ------");
+
+  Serial.print("Soil Moisture: ");
+  Serial.println(soilValue);
+
+  Serial.print("Temperature: ");
+  Serial.print(temperature);
+  Serial.println(" C");
+
+  Serial.print("Humidity: ");
+  Serial.print(humidity);
+  Serial.println(" %");
+
+  // Sug'orish logikasi
+  if (soilValue > 2500) {
+    Serial.println("Soil is DRY -> Pump ON");
+    digitalWrite(PUMP_PIN, HIGH);
+  } 
+  else {
+    Serial.println("Soil is WET -> Pump OFF");
+    digitalWrite(PUMP_PIN, LOW);
+  }
+
+  Serial.println("-------------------------");
+
+  delay(2000);
+}
