@@ -1,0 +1,2 @@
+# SmartGrow
+o'simlik yetishtirish 
